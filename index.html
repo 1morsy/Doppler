@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الدرس ٢-٨: تأثير دوبلر | أ/ محمد مرسي</title>
+  <style>
+    :root {
+      --navy-deep: #040c1b;
+      --navy-card: #0d2247;
+      --navy-panel: #143266;
+      --gold: #d4af37;
+      --gold-bright: #f7d774;
+      --gold-pale: #fff2be;
+      --gold-glow: rgba(212, 175, 55, 0.32);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --green: #10b981;
+      --red: #ef4444;
+      --cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      background: radial-gradient(circle at top center, #112d5e 0%, var(--navy-deep) 88%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #030914 0%, #0d234a 55%, #183c7a 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 1.1rem 1rem 1rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .lesson-badge {
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--gold-glow);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .header-sig-pill {
+      padding: 0.22rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 215, 116, 0.65);
+      background: rgba(4, 12, 27, 0.82);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .calligraphy-ar {
+      font-family: 'Diwan Thuluth', 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+      font-weight: 700;
+    }
+
+    .signature-en {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    header h1 {
+      margin: 0.2rem 0;
+      color: var(--gold-bright);
+      font-size: 1.55rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 0.5rem;
+      background: rgba(4, 11, 24, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .tab-btn {
+      background: var(--navy-card);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #040c1b;
+      border-color: var(--gold-pale);
+    }
+
+    main {
+      max-width: 980px;
+      width: 100%;
+      margin: 1rem auto;
+      padding: 0 0.8rem 2rem;
+      flex: 1;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--navy-card);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      padding-bottom: 0.45rem;
+    }
+
+    .info-banner {
+      background: rgba(20, 50, 102, 0.72);
+      border-right: 4px solid var(--gold);
+      padding: 0.72rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.6rem 0.95rem;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #040c1b;
+    }
+
+    .btn-sound-start {
+      background: var(--green);
+      color: #031b11;
+    }
+
+    .btn-sound-stop {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--navy-panel);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+    }
+
+    canvas {
+      width: 100%;
+      background: #040b18;
+      border: 2px solid rgba(212, 175, 55, 0.58);
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+    }
+
+    .sub-canvas-label {
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      margin: 0.8rem 0 0.35rem;
+      font-weight: 700;
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.9rem;
+    }
+
+    .ctrl-box {
+      background: var(--navy-panel);
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+    }
+
+    label { display: block; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    input[type="range"] { width: 100%; accent-color: var(--gold-bright); }
+    input[type="number"], select {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: var(--navy-deep);
+      color: #fff;
+      font-size: 0.96rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.9rem;
+    }
+
+    .stat-card {
+      background: var(--navy-deep);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .stat-card span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+    .stat-card strong { font-size: 1.1rem; color: var(--gold-bright); }
+
+    .formula-box {
+      background: var(--navy-deep);
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 0.7rem;
+      text-align: center;
+      direction: ltr;
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin: 0.75rem 0;
+    }
+
+    .spectrum {
+      height: 50px;
+      border-radius: 10px;
+      position: relative;
+      margin: 0.45rem 0 1rem;
+      background: linear-gradient(to left, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      overflow: hidden;
+    }
+
+    .spec-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #040b18;
+    }
+
+    .quiz-q {
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .quiz-opt {
+      display: block;
+      background: var(--navy-deep);
+      border: 1px solid #2b4c7e;
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      margin: 0.4rem 0;
+      cursor: pointer;
+    }
+
+    footer {
+      background: linear-gradient(180deg, #061024 0%, #030812 100%);
+      border-top: 3px solid var(--gold);
+      padding: 1.35rem 0.9rem;
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .ornate-signature-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0b1e3d 0%, #143061 50%, #0b1e3d 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1rem 1.3rem;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.26);
+    }
+
+    .ornate-divider {
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .sig-ar-main {
+      font-family: 'Diwan Thuluth', 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0.1rem 0;
+    }
+
+    .sig-en-main {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold-pale);
+      letter-spacing: 1px;
+      margin: 0.1rem 0 0.35rem;
+      direction: ltr;
+    }
+
+    .sig-caption {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding-top: 0.45rem;
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-meta">
+    <span class="lesson-badge">الفيزياء • الصف الثاني الثانوي • الدرس ٢ – ٨</span>
+    <span class="header-sig-pill">
+      <span class="calligraphy-ar" style="font-size:1.15rem;">أ/ محمد مرسي</span>
+      <span>•</span>
+      <span class="signature-en" style="font-size:0.94rem;">P. Mohamed Morsy</span>
+    </span>
+  </div>
+  <h1>مختبر تأثير دوبلر التفاعلي (Doppler Effect)</h1>
+  <p>محاكاة بصرية وصوتية حية لتغيّر التردد والطول الموجي للموجات الصوتية والضوئية</p>
+</header>
+
+<nav class="nav-tabs">
+  <button type="button" class="tab-btn active" data-tab="tab-sim">١. المحاكاة الصوتية والبصرية</button>
+  <button type="button" class="tab-btn" data-tab="tab-med">٢. دوبلر الطبي (تدفق الدم)</button>
+  <button type="button" class="tab-btn" data-tab="tab-calc">٣. حاسبة تردد الصوت</button>
+  <button type="button" class="tab-btn" data-tab="tab-light">٤. إزاحة دوبلر للضوء</button>
+  <button type="button" class="tab-btn" data-tab="tab-quiz">٥. اختبر فهمك (١٠ أسئلة)</button>
+</nav>
+
+<main>
+  <!-- ١. المحاكاة الصوتية والبصرية -->
+  <section id="tab-sim" class="panel active">
+    <div class="card">
+      <h2>١. تجربة مرور مصدر صوتي متحرك أمام مراقب</h2>
+      <div class="info-banner">
+        <strong>تفاعل حي بالصوت والصورة:</strong> السيارة تتحرك وتُطلق حلقات الموجات الصوتية تلقائيًا. اضغط على <strong>«🔊 تشغيل الصوت الحي»</strong> لسماع تغيّر النغمة، أو اسحب <strong>المراقب</strong> بإصبعك داخل اللوحة.
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-sound-start" id="soundToggleBtn">🔊 تشغيل الصوت الحي</button>
+        <button type="button" class="btn btn-gold" id="btnSidewalk">🚑 مرور على الرصيف (تغيّر تدريجي)</button>
+        <button type="button" class="btn btn-outline" id="btnDirect">📏 حركة خطية مباشرة (d = 0)</button>
+        <button type="button" class="btn btn-outline" id="pauseBtn">⏸ إيقاف مؤقت</button>
+        <button type="button" class="btn btn-outline" id="modeBtn">التبديل إلى: تجربة الهاتف (600 Hz)</button>
+      </div>
+
+      <canvas id="simCanvas" width="940" height="330"></canvas>
+
+      <div class="sub-canvas-label">📈 منحنى التردد اللحظي الملاحظ (f') أثناء الاقتراب والعبور والابتعاد:</div>
+      <canvas id="graphCanvas" width="940" height="125"></canvas>
+
+      <div class="grid-controls">
+        <div class="ctrl-box">
+          <label>سرعة المصدر (v<sub>s</sub>): <strong id="lblVs" style="color:var(--gold-bright)">110</strong> م/ث</label>
+          <input type="range" id="rngVs" min="0" max="200" value="110" />
+        </div>
+        <div class="ctrl-box">
+          <label>التردد الأصلي للمصدر (f<sub>s</sub>): <strong id="lblFs" style="color:var(--gold-bright)">600</strong> هرتز</label>
+          <input type="range" id="rngFs" min="300" max="900" step="20" value="600" />
+        </div>
+        <div class="ctrl-box">
+          <label>بُعد المراقب الجانبي عن الطريق (d): <strong id="lblDist" style="color:var(--gold-bright)">35</strong> م</label>
+          <input type="range" id="rngDist" min="0" max="90" step="5" value="35" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>حالة الحركة والزاوية (θ)</span>
+          <strong id="stPhase">يقترب (θ = 14°)</strong>
+        </div>
+        <div class="stat-card">
+          <span>السرعة القطرية (v<sub>s</sub> cos θ)</span>
+          <strong id="stVrad">+106.7 m/s</strong>
+        </div>
+        <div class="stat-card">
+          <span>التردد الملاحظ اللحظي (f')</span>
+          <strong id="stFobs">874.3 Hz</strong>
+        </div>
+        <div class="stat-card">
+          <span>الطول الموجي الملاحظ (λ')</span>
+          <strong id="stLobs">0.39 m</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢. دوبلر الطبي -->
+  <section id="tab-med" class="panel">
+    <div class="card">
+      <h2>٢. قياس دوبلر بالموجات فوق الصوتية لتدفق الدم</h2>
+      <div class="info-banner">
+        تُحدث خلايا الدم المتحركة <strong>إزاحة دوبلر مرتين</strong>: الأولى عند استقبالها موجات المسبار كمراقب متحرك، والثانية عند تشتيتها الموجات عائدة نحو المسبار كمصدر متحرك.
+      </div>
+      <div class="action-bar">
+        <button type="button" class="btn btn-gold" id="btnBloodToggle">⏸ إيقاف / تشغيل تدفق الدم</button>
+      </div>
+      <canvas id="bloodCanvas" width="940" height="270"></canvas>
+      <div class="grid-controls">
+        <div class="ctrl-box">
+          <label>سرعة تدفق خلايا الدم: <strong id="lblBloodV" style="color:var(--gold-bright)">0.60</strong> م/ث</label>
+          <input type="range" id="rngBloodV" min="0" max="1.5" step="0.05" value="0.60" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة الدم بالنسبة للمسبار:</label>
+          <select id="selBloodDir">
+            <option value="toward">تتحرك نحو المسبار (صدى أعلى ترددًا)</option>
+            <option value="away">تبتعد عن المسبار (صدى أقل ترددًا)</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>تردد المسبار المُرسَل (f)</span>
+          <strong>5.000 MHz</strong>
+        </div>
+        <div class="stat-card">
+          <span>تردد الصدى المُستقبَل (بعد الإزاحتين)</span>
+          <strong id="stBloodEcho">5.0039 MHz</strong>
+        </div>
+        <div class="stat-card">
+          <span>مقدار إزاحة دوبلر المزدوجة (Δf)</span>
+          <strong id="stBloodShift">+3.90 kHz</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣. حاسبة قانون دوبلر -->
+  <section id="tab-calc" class="panel">
+    <div class="card">
+      <h2>٣. حاسبة قانون دوبلر للموجات الصوتية</h2>
+      <div class="formula-box">f' = f<sub>s</sub> × (v ± v<sub>o</sub>) / (v ∓ v<sub>s</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; v = 340 m/s</div>
+      <div class="action-bar">
+        <button type="button" class="btn btn-outline" id="ex1">مثال القطار (اقتراب)</button>
+        <button type="button" class="btn btn-outline" id="ex2">مثال القطار (ابتعاد)</button>
+        <button type="button" class="btn btn-outline" id="ex3">مثال السيارة والدراجة</button>
+      </div>
+      <div class="grid-controls">
+        <div class="ctrl-box">
+          <label>تردد المصدر f<sub>s</sub> (Hz):</label>
+          <input type="number" id="inFs" value="720" />
+        </div>
+        <div class="ctrl-box">
+          <label>سرعة المصدر v<sub>s</sub> (m/s):</label>
+          <input type="number" id="inVs" value="20" min="0" max="339" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة المصدر:</label>
+          <select id="selS">
+            <option value="toward">يقترب من المراقب</option>
+            <option value="away">يبتعد عن المراقب</option>
+            <option value="still">ساكن (v_s = 0)</option>
+          </select>
+        </div>
+        <div class="ctrl-box">
+          <label>سرعة المراقب v<sub>o</sub> (m/s):</label>
+          <input type="number" id="inVo" value="0" min="0" max="339" />
+        </div>
+        <div class="ctrl-box">
+          <label>اتجاه حركة المراقب:</label>
+          <select id="selO">
+            <option value="still">ساكن (v_o = 0)</option>
+            <option value="toward">يقترب من المصدر</option>
+            <option value="away">يبتعد عن المصدر</option>
+          </select>
+        </div>
+      </div>
+      <div class="stat-card" style="margin-top:1rem;">
+        <span>التردد الملاحظ الذي يسمعه المراقب (f')</span>
+        <strong id="outFreq" style="font-size:1.7rem;">765.00 Hz</strong>
+        <p id="outSteps" style="margin:0.4rem 0 0; color:var(--gold-bright); direction:ltr; font-family:monospace;"></p>
+        <p id="outNote" style="margin:0.3rem 0 0; color:var(--text-muted);"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٤. إزاحة دوبلر للضوء -->
+  <section id="tab-light" class="panel">
+    <div class="card">
+      <h2>٤. تأثير دوبلر للضوء وإزاحة الخطوط الطيفية</h2>
+      <div class="formula-box">Δf / f = Δλ / λ ≈ v / c &nbsp;&nbsp;|&nbsp;&nbsp; c = 3.00 × 10⁸ m/s</div>
+      <div class="ctrl-box">
+        <label>السرعة الشعاعية للمجرة: <strong id="lblGalV" style="color:var(--gold-bright)">0</strong> كم/ث (<span id="lblGalState">مجرة ساكنة</span>)</label>
+        <input type="range" id="rngGal" min="-30000" max="30000" step="500" value="0" />
+      </div>
+      <p style="margin-bottom:0.2rem;"><strong>١. الطيف المرجعي للهيدروجين في المختبر (ساكن):</strong></p>
+      <div class="spectrum" id="specRef"></div>
+      <p style="margin-bottom:0.2rem;"><strong>٢. طيف المجرة المرصود (منزاح):</strong></p>
+      <div class="spectrum" id="specObs"></div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>الإزاحة الكسرية (Δλ / λ)</span>
+          <strong id="stFrac">0.0000</strong>
+        </div>
+        <div class="stat-card">
+          <span>خط الهيدروجين Hα (المرجعي 656 nm)</span>
+          <strong id="stHa">656.0 nm</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٥. الاختبار التفاعلي -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <h2>٥. اختبر فهمك لدرس تأثير دوبلر (١٠ أسئلة)</h2>
+      <div id="quizContainer"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; margin-top:1rem;">
+        <button type="button" class="btn btn-gold" id="btnGradeQuiz">✔ اعتمد الإجابات واعرض النتيجة</button>
+        <strong id="quizScore" style="color:var(--gold-bright); font-size:1.1rem;"></strong>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ornate-signature-card">
+    <div class="ornate-divider">❖ ═══ ❁ ═══ ❖</div>
+    <div class="sig-ar-main">أ/ محمد مرسي</div>
+    <div class="sig-en-main">P. Mohamed Morsy</div>
+    <div class="sig-caption">مختبر الفيزياء التفاعلي • درس تأثير دوبلر (٢–٨) • جميع الحقوق محفوظة © ٢٠٢٦</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function initApp() {
+    var actx = null, osc = null, gainNode = null, soundActive = false;
+
+    function stopLiveAudio() {
+      if (!soundActive && !actx && !osc) return;
+      try { if (osc) { osc.stop(); osc.disconnect(); } } catch (err) {}
+      try { if (gainNode) { gainNode.disconnect(); } } catch (err) {}
+      try { if (actx) { actx.close(); } } catch (err) {}
+      osc = null;
+      gainNode = null;
+      actx = null;
+      soundActive = false;
+
+      var btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = '🔊 تشغيل الصوت الحي';
+        btn.className = 'btn btn-sound-start';
+      }
+    }
+
+    function startLiveAudio() {
+      if (soundActive) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      osc = actx.createOscillator();
+      gainNode = actx.createGain();
+      osc.type = 'triangle';
+      gainNode.gain.setValueAtTime(0.32, actx.currentTime);
+      osc.connect(gainNode);
+      gainNode.connect(actx.destination);
+      osc.start();
+      soundActive = true;
+
+      var btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = '🔇 إيقاف الصوت';
+        btn.className = 'btn btn-sound-stop';
+      }
+    }
+
+    function toggleLiveAudio() {
+      if (soundActive) {
+        stopLiveAudio();
+      } else {
+        startLiveAudio();
+      }
+    }
+
+    // إيقاف الصوت تلقائيًا عند مغادرة الصفحة أو تصغير المتصفح أو إغلاق الشاشة
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopLiveAudio();
+      }
+    });
+    window.addEventListener('pagehide', stopLiveAudio);
+    window.addEventListener('beforeunload', stopLiveAudio);
+
+    // التنقل بين التبويبات مع إيقاف الصوت عند الخروج من تبويب المحاكاة
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        if (target !== 'tab-sim') {
+          stopLiveAudio();
+        }
+        document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+        tabBtns.forEach(function (b) { b.classList.remove('active'); });
+        var el = document.getElementById(target);
+        if (el) el.classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    // ================= ١. المحاكاة الصوتية والبصرية =================
+    var simPanel = document.getElementById('tab-sim');
+    var canvas = document.getElementById('simCanvas');
+    var ctx = canvas.getContext('2d');
+    var gCanvas = document.getElementById('graphCanvas');
+    var gCtx = gCanvas.getContext('2d');
+
+    var vSound = 340;
+    var isRunning = true;
+    var isPhoneMode = false;
+    var srcX = 65;
+    var srcY = 120;
+    var obsX = 480;
+    var circles = [
+      { x: 35, y: 120, r: 42 },
+      { x: 50, y: 120, r: 21 }
+    ];
+    var freqHistory = [];
+    var tick = 0;
+
+    var dragging = false;
+    function updateObserverFromPointer(e) {
+      var r = canvas.getBoundingClientRect();
+      var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      var px = ((clientX - r.left) / r.width) * canvas.width;
+      var py = ((clientY - r.top) / r.height) * canvas.height;
+      obsX = Math.max(75, Math.min(canvas.width - 75, px));
+      var newDist = Math.round(Math.max(0, Math.min(90, (py - (srcY + 18)) / 2.1)) / 5) * 5;
+      document.getElementById('rngDist').value = newDist;
+    }
+
+    canvas.addEventListener('pointerdown', function (e) { dragging = true; updateObserverFromPointer(e); });
+    window.addEventListener('pointermove', function (e) { if (dragging) updateObserverFromPointer(e); });
+    window.addEventListener('pointerup', function () { dragging = false; });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', toggleLiveAudio);
+
+    function triggerPassDemo(distVal) {
+      document.getElementById('rngDist').value = distVal;
+      srcX = 45;
+      circles = [];
+      freqHistory = [];
+      isRunning = true;
+      document.getElementById('pauseBtn').textContent = '⏸ إيقاف مؤقت';
+      if (!soundActive) startLiveAudio();
+    }
+
+    document.getElementById('btnSidewalk').addEventListener('click', function () { triggerPassDemo(35); });
+    document.getElementById('btnDirect').addEventListener('click', function () { triggerPassDemo(0); });
+
+    document.getElementById('pauseBtn').addEventListener('click', function () {
+      isRunning = !isRunning;
+      this.textContent = isRunning ? '⏸ إيقاف مؤقت' : '▶ استئناف';
+    });
+
+    document.getElementById('modeBtn').addEventListener('click', function () {
+      isPhoneMode = !isPhoneMode;
+      this.textContent = isPhoneMode
+        ? 'التبديل إلى: سيارة الإسعاف'
+        : 'التبديل إلى: تجربة الهاتف (600 Hz)';
+      document.getElementById('rngVs').value = isPhoneMode ? 45 : 110;
+      document.getElementById('rngFs').value = 600;
+      srcX = 50;
+      circles = [];
+      freqHistory = [];
+    });
+
+    function drawFrequencyGraph(fs) {
+      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+      var midY = gCanvas.height / 2;
+
+      gCtx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+      gCtx.setLineDash([6, 6]);
+      gCtx.beginPath();
+      gCtx.moveTo(0, midY);
+      gCtx.lineTo(gCanvas.width, midY);
+      gCtx.stroke();
+      gCtx.setLineDash([]);
+
+      gCtx.fillStyle = '#f7d774';
+      gCtx.font = 'bold 12px Tahoma, Arial';
+      gCtx.fillText('التردد الأصلي f_s = ' + fs + ' Hz', 12, midY - 6);
+      gCtx.fillStyle = '#10b981';
+      gCtx.fillText('▲ أعلى (اقتراب)', gCanvas.width - 115, 18);
+      gCtx.fillStyle = '#ef4444';
+      gCtx.fillText('▼ أقل (ابتعاد)', gCanvas.width - 110, gCanvas.height - 8);
+
+      if (freqHistory.length < 2) return;
+      gCtx.strokeStyle = '#38bdf8';
+      gCtx.lineWidth = 3;
+      gCtx.beginPath();
+      for (var i = 0; i < freqHistory.length; i++) {
+        var pt = freqHistory[i];
+        var ratio = (pt.f - fs) / (fs * 0.55);
+        var y = Math.max(10, Math.min(gCanvas.height - 10, midY - ratio * (midY - 12)));
+        if (i === 0) gCtx.moveTo(pt.x, y);
+        else gCtx.lineTo(pt.x, y);
+      }
+      gCtx.stroke();
+    }
+
+    function stepSimulation() {
+      var isSimVisible = !document.hidden && simPanel && simPanel.classList.contains('active');
+      if (!isSimVisible) {
+        if (soundActive) stopLiveAudio();
+        return;
+      }
+
+      var vs = Number(document.getElementById('rngVs').value);
+      var fs = Number(document.getElementById('rngFs').value);
+      var distMeters = Number(document.getElementById('rngDist').value);
+
+      document.getElementById('lblVs').textContent = vs;
+      document.getElementById('lblFs').textContent = fs;
+      document.getElementById('lblDist').textContent = distMeters;
+
+      var scalePxPerMeter = 2.1;
+      var obsY = srcY + 18 + distMeters * scalePxPerMeter;
+      var dxMeters = (obsX - srcX) / scalePxPerMeter;
+      var dyMeters = distMeters;
+      var rMeters = Math.hypot(dxMeters, dyMeters);
+
+      var cosTheta = rMeters > 0.001 ? (dxMeters / rMeters) : 0;
+      var vRadial = vs * cosTheta;
+      var angleDeg = Math.round(Math.acos(Math.max(-1, Math.min(1, cosTheta))) * (180 / Math.PI));
+
+      var fObs = vs === 0 ? fs : fs * (vSound / (vSound - vRadial));
+      var lObs = vSound / fObs;
+
+      var stEl = document.getElementById('stPhase');
+      if (vs === 0) {
+        stEl.textContent = 'مصدر ساكن (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#f7d774';
+      } else if (dxMeters > 1.5) {
+        stEl.textContent = 'يقترب (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#10b981';
+      } else if (dxMeters < -1.5) {
+        stEl.textContent = 'يبتعد (θ = ' + angleDeg + '°)';
+        stEl.style.color = '#ef4444';
+      } else {
+        stEl.textContent = 'لحظة العبور (θ ≈ 90°)';
+        stEl.style.color = '#38bdf8';
+      }
+
+      document.getElementById('stVrad').textContent = (vRadial >= 0 ? '+' : '') + vRadial.toFixed(1) + ' m/s';
+      document.getElementById('stFobs').textContent = fObs.toFixed(1) + ' Hz';
+      document.getElementById('stLobs').textContent = lObs.toFixed(2) + ' m';
+
+      if (soundActive && osc && gainNode && actx) {
+        if (actx.state === 'suspended') actx.resume();
+        osc.frequency.setValueAtTime(Math.max(120, fObs), actx.currentTime);
+        var proximity = 1 / (1 + (rMeters / 130) * (rMeters / 130));
+        gainNode.gain.setValueAtTime(0.16 + 0.36 * proximity, actx.currentTime);
+      }
+
+      var waveSpeed = 3.2;
+      if (isRunning) {
+        srcX += (vs / vSound) * waveSpeed * 2.15;
+        if (srcX > canvas.width - 35) {
+          srcX = 45;
+          circles = [];
+          freqHistory = [];
+        }
+        tick++;
+        var emitStep = Math.max(6, Math.round(11500 / fs));
+        if (tick % emitStep === 0) {
+          circles.push({ x: srcX, y: srcY, r: 0 });
+        }
+        for (var i = 0; i < circles.length; i++) circles[i].r += waveSpeed;
+        circles = circles.filter(function (c) { return c.r < canvas.width; });
+
+        freqHistory.push({ x: srcX, f: fObs });
+        if (freqHistory.length > 520) freqHistory.shift();
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0d2247';
+      ctx.fillRect(0, srcY - 20, canvas.width, 40);
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.48)';
+      ctx.setLineDash([16, 12]);
+      ctx.beginPath();
+      ctx.moveTo(0, srcY);
+      ctx.lineTo(canvas.width, srcY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = 'rgba(247, 215, 116, 0.45)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(obsX, 15);
+      ctx.lineTo(obsX, canvas.height - 15);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(srcX, srcY);
+      ctx.lineTo(obsX, obsY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 13px Tahoma, Arial';
+      ctx.fillText('θ = ' + angleDeg + '°', (srcX + obsX) / 2 + 8, (srcY + obsY) / 2 - 6);
+
+      for (var j = 0; j < circles.length; j++) {
+        var c = circles[j];
+        var alpha = Math.max(0.08, 1 - c.r / 650);
+        ctx.strokeStyle = 'rgba(247, 215, 116, ' + alpha + ')';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#d4af37';
+      ctx.beginPath();
+      ctx.arc(obsX, obsY, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px Tahoma, Arial';
+      ctx.fillText('المراقب (اسحب)', obsX - 40, Math.min(canvas.height - 8, obsY + 27));
+
+      if (!isPhoneMode) {
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(srcX - 28, srcY - 15, 56, 30);
+        ctx.strokeStyle = '#f7d774';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(srcX - 28, srcY - 15, 56, 30);
+        ctx.fillStyle = (Math.floor(tick / 8) % 2 === 0) ? '#f7d774' : '#ef4444';
+        ctx.fillRect(srcX - 6, srcY - 21, 12, 6);
+        ctx.fillStyle = '#f7d774';
+        ctx.fillText('🚑 إسعاف', srcX - 25, srcY - 27);
+      } else {
+        ctx.fillStyle = '#f7d774';
+        ctx.beginPath();
+        ctx.arc(srcX, srcY, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#040c1b';
+        ctx.fillRect(srcX + 4, srcY - 7, 7, 12);
+        ctx.fillStyle = '#f7d774';
+        ctx.fillText('📱 هاتف (600 Hz)', srcX - 44, srcY - 23);
+      }
+
+      drawFrequencyGraph(fs);
+    }
+
+    // ================= ٢. دوبلر الطبي =================
+    var bCanvas = document.getElementById('bloodCanvas');
+    var bCtx = bCanvas.getContext('2d');
+    var bloodRunning = true;
+    var cells = [];
+    for (var k = 0; k < 14; k++) {
+      cells.push({ x: k * 70 + 30, y: 155 + ((k % 3) - 1) * 28 });
+    }
+    var bTick = 0;
+
+    document.getElementById('btnBloodToggle').addEventListener('click', function () {
+      bloodRunning = !bloodRunning;
+    });
+
+    function stepBlood() {
+      var vBlood = Number(document.getElementById('rngBloodV').value);
+      var dir = document.getElementById('selBloodDir').value;
+      document.getElementById('lblBloodV').textContent = vBlood.toFixed(2);
+
+      var cTissue = 1540;
+      var fProbe = 5.0;
+      var cos45 = 0.7071;
+      var sign = dir === 'toward' ? 1 : -1;
+      var deltaF_MHz = sign * (2 * fProbe * vBlood * cos45) / cTissue;
+      var fEcho = fProbe + deltaF_MHz;
+
+      document.getElementById('stBloodEcho').textContent = fEcho.toFixed(4) + ' MHz';
+      document.getElementById('stBloodShift').textContent = (deltaF_MHz >= 0 ? '+' : '') + (deltaF_MHz * 1000).toFixed(2) + ' kHz';
+
+      if (bloodRunning) {
+        bTick++;
+        var step = (dir === 'toward' ? 1 : -1) * vBlood * 3.4;
+        for (var i = 0; i < cells.length; i++) {
+          cells[i].x += step;
+          if (cells[i].x > bCanvas.width - 30) cells[i].x = 30;
+          if (cells[i].x < 30) cells[i].x = bCanvas.width - 30;
+        }
+      }
+
+      bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+      bCtx.fillStyle = '#3b0d16';
+      bCtx.fillRect(0, 95, bCanvas.width, 120);
+      bCtx.strokeStyle = '#d4af37';
+      bCtx.lineWidth = 3;
+      bCtx.beginPath();
+      bCtx.moveTo(0, 95); bCtx.lineTo(bCanvas.width, 95);
+      bCtx.moveTo(0, 215); bCtx.lineTo(bCanvas.width, 215);
+      bCtx.stroke();
+
+      var px = 680, py = 35;
+      bCtx.fillStyle = '#1e3a8a';
+      bCtx.strokeStyle = '#f7d774';
+      bCtx.lineWidth = 2;
+      bCtx.fillRect(px - 24, py - 15, 48, 36);
+      bCtx.strokeRect(px - 24, py - 15, 48, 36);
+      bCtx.fillStyle = '#f7d774';
+      bCtx.font = 'bold 13px Tahoma, Arial';
+      bCtx.fillText('المسبار (5 MHz)', px - 42, py - 21);
+
+      for (var w = 1; w <= 5; w++) {
+        var r = ((bTick * 2 + w * 24) % 130) + 15;
+        bCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        bCtx.beginPath();
+        bCtx.arc(px, py + 20, r, Math.PI * 0.62, Math.PI * 0.88);
+        bCtx.stroke();
+      }
+
+      for (var cIdx = 0; cIdx < cells.length; cIdx++) {
+        var c = cells[cIdx];
+        bCtx.fillStyle = '#ef4444';
+        bCtx.beginPath();
+        bCtx.ellipse(c.x, c.y, 16, 10, 0, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.strokeStyle = '#fca5a5';
+        bCtx.lineWidth = 1.5;
+        bCtx.stroke();
+      }
+
+      bCtx.fillStyle = '#fff';
+      bCtx.fillText(dir === 'toward' ? 'اتجاه تدفق الدم نحو المسبار ➔' : '⬅ اتجاه تدفق الدم مبتعدًا عن المسبار', 30, 245);
+    }
+
+    setInterval(function () {
+      stepSimulation();
+      stepBlood();
+    }, 24);
+
+    // ================= ٣. حاسبة دوبلر للصوت =================
+    function calcDoppler() {
+      var v = 340;
+      var fs = Number(document.getElementById('inFs').value);
+      var vs = Number(document.getElementById('inVs').value);
+      var vo = Number(document.getElementById('inVo').value);
+      var s = document.getElementById('selS').value;
+      var o = document.getElementById('selO').value;
+      if (s === 'still') vs = 0;
+      if (o === 'still') vo = 0;
+      var num = o === 'toward' ? (v + vo) : (v - vo);
+      var den = s === 'toward' ? (v - vs) : (v + vs);
+      var fp = fs * (num / den);
+      document.getElementById('outFreq').textContent = fp.toFixed(2) + ' Hz';
+      document.getElementById('outSteps').textContent = "f' = " + fs + " × (" + num + " / " + den + ") = " + fp.toFixed(2) + " Hz";
+      document.getElementById('outNote').textContent =
+        fp > fs ? 'التردد الملاحظ أعلى من تردد المصدر (درجة نغمة أعلى).' :
+        fp < fs ? 'التردد الملاحظ أقل من تردد المصدر (درجة نغمة أخفض).' :
+        'لا توجد حركة نسبية؛ التردد الملاحظ يساوي تردد المصدر.';
+    }
+
+    function loadExample(fs, vs, sDir, vo, oDir) {
+      document.getElementById('inFs').value = fs;
+      document.getElementById('inVs').value = vs;
+      document.getElementById('selS').value = sDir;
+      document.getElementById('inVo').value = vo;
+      document.getElementById('selO').value = oDir;
+      calcDoppler();
+    }
+
+    document.getElementById('ex1').addEventListener('click', function () { loadExample(720, 20, 'toward', 0, 'still'); });
+    document.getElementById('ex2').addEventListener('click', function () { loadExample(720, 20, 'away', 0, 'still'); });
+    document.getElementById('ex3').addEventListener('click', function () { loadExample(660, 34, 'toward', 17, 'toward'); });
+    ['inFs', 'inVs', 'inVo'].forEach(function (id) { document.getElementById(id).addEventListener('input', calcDoppler); });
+    ['selS', 'selO'].forEach(function (id) { document.getElementById(id).addEventListener('change', calcDoppler); });
+    calcDoppler();
+
+    // ================= ٤. إزاحة دوبلر للضوء =================
+    var hLines = [410, 434, 486, 656];
+    function drawSpec(id, delta) {
+      var el = document.getElementById(id);
+      el.innerHTML = '';
+      hLines.forEach(function (w) {
+        var pct = ((w + delta - 380) / (740 - 380)) * 100;
+        var d = document.createElement('div');
+        d.className = 'spec-line';
+        d.style.right = Math.min(99, Math.max(1, pct)) + '%';
+        el.appendChild(d);
+      });
+    }
+    function updateGalaxy() {
+      var vk = Number(document.getElementById('rngGal').value);
+      var frac = (vk * 1000) / 3e8;
+      var dl = frac * 656;
+      document.getElementById('lblGalV').textContent = Math.abs(vk).toLocaleString();
+      var st = document.getElementById('lblGalState');
+      if (vk > 0) {
+        st.textContent = 'تبتعد (إزاحة نحو الأحمر - طول موجي أطول)';
+        st.style.color = '#ef4444';
+      } else if (vk < 0) {
+        st.textContent = 'تقترب (إزاحة نحو الأزرق - طول موجي أقصر)';
+        st.style.color = '#38bdf8';
+      } else {
+        st.textContent = 'مجرة ساكنة';
+        st.style.color = '#f7d774';
+      }
+      document.getElementById('stFrac').textContent = frac.toFixed(4);
+      document.getElementById('stHa').textContent = (656 + dl).toFixed(1) + ' nm';
+      drawSpec('specObs', dl);
+    }
+    document.getElementById('rngGal').addEventListener('input', updateGalaxy);
+    drawSpec('specRef', 0);
+    updateGalaxy();
+
+    // ================= ٥. الاختبار التفاعلي =================
+    var questions = [
+      { q: "١. بينما تقترب سيارة إسعاف بسرعة ثابتة مباشرة نحو مراقب، كيف تكون درجة النغمة الملاحظة؟", opts: ["ترتفع باستمرار كلما اقتربت السيارة.", "أعلى من النغمة الأصلية وتبقى ثابتة تقريبًا خلال الاقتراب.", "مساوية تمامًا للنغمة الصادرة."], ans: 1, exp: "في الحركة المباشرة بسرعة ثابتة نحو المستمع، يبقى التردد الملاحظ أعلى وثابتًا تقريبًا طوال مرحلة الاقتراب." },
+      { q: "٢. عند حركة مصدر صوتي في هواء ساكن، ما الكمية التي لا تتغير؟", opts: ["سرعة الصوت في الهواء.", "الطول الموجي أمام المصدر.", "التردد الذي يسمعه المراقب."], ans: 0, exp: "تتحدد سرعة الصوت بخصائص الهواء فقط، ولا تتغير بحركة المصدر." },
+      { q: "٣. أمام مصدر صوتي متحرك تكون صدور الموجات المتتالية:", opts: ["أكثر تباعدًا ويكون الطول الموجي أطول.", "أكثر تقاربًا ويكون الطول الموجي أقصر.", "متساوية البعد كما لو كان المصدر ساكنًا."], ans: 1, exp: "أمام المصدر المتحرك تتقارب صدور الموجات فيكون الطول الموجي أقصر والتردد الملاحظ أعلى." },
+      { q: "٤. إذا كان المصدر ساكنًا وتحرك المراقب مبتعدًا عنه، فإن المراقب:", opts: ["يلتقي بالأسطح الموجية بصورة أقل تكرارًا فيكون التردد أقل.", "يتغير الطول الموجي للموجات في الهواء.", "يسمع ترددًا أعلى من تردد المصدر."], ans: 0, exp: "عند ابتعاد المراقب عن مصدر ساكن لا يتغير الطول الموجي في الهواء، لكن المراقب يلتقي بالأسطح الموجية بمعدل أقل." },
+      { q: "٥. يقترب قطار بسرعة 20 m/s من مراقب ساكن ويُصدر بوقًا تردده 720 Hz (سرعة الصوت 340 m/s). ما التردد المسموع؟", opts: ["680 Hz", "720 Hz", "765 Hz"], ans: 2, exp: "f' = 720 × (340 / (340 - 20)) = 720 × (340 / 320) = 765 Hz." },
+      { q: "٦. في المسألة السابقة (قطار سرعته 20 m/s وبوقه 720 Hz)، ما التردد المسموع بعد أن يمر القطار ويبتعد؟", opts: ["680 Hz", "765 Hz", "700 Hz"], ans: 0, exp: "f' = 720 × (340 / (340 + 20)) = 720 × (340 / 360) = 680 Hz." },
+      { q: "٧. تنزاح الخطوط الطيفية لمجرة بعيدة نحو أطوال موجية أطول؛ يُسمى هذا:", opts: ["إزاحة نحو الأزرق ويدل على اقتراب المجرة.", "إزاحة نحو الأحمر ويدل على ابتعاد المجرة.", "ثبات الطول الموجي."], ans: 1, exp: "الابتعاد يزيد الطول الموجي المرصود فتُزاح الخطوط نحو الطرف الأحمر من الطيف (إزاحة نحو الأحمر)." },
+      { q: "٨. ينزاح خط هيدروجين في طيف مجرة بمقدار Δλ/λ = 0.0030 نحو أطوال موجية أطول. ما سرعة المجرة؟ (c = 3.00 × 10⁸ m/s)", opts: ["9.0 × 10⁵ m/s", "1.0 × 10¹¹ m/s", "3.0 × 10⁵ m/s"], ans: 0, exp: "v ≈ (Δλ/λ) × c = 0.0030 × 3.00 × 10⁸ = 9.0 × 10⁵ m/s." },
+      { q: "٩. في قياس دوبلر بالموجات فوق الصوتية لتدفق الدم نحو المسبار، لماذا تحدث إزاحة دوبلر مرتين؟", opts: ["مرة عند إرسال الموجة ومرة عند انكسارها.", "مرة عندما تتلقى خلية الدم المتحركة الموجة كمراقب، ومرة عندما تشتتها عائدة كمصدر متحرك.", "بسبب تغير سرعة الموجات في الجلد."], ans: 1, exp: "تعمل خلية الدم كمراقب متحرك أولًا عند استقبال الموجة، ثم كمصدر متحرك ثانيًا عند تشتيتها نحو المسبار." },
+      { q: "١٠. يُعدّ الانتشار الواسع لإزاحة الأحمر في أطياف المجرات البعيدة دليلًا على:", opts: ["انكماش الكون.", "تمدد الكون.", "ثبات مواقع المجرات."], ans: 1, exp: "إزاحة الأحمر الواسعة للمجرات البعيدة تدل على تباعدها المستمر، وهو دليل على تمدد الكون." }
+    ];
+
+    var qContainer = document.getElementById('quizContainer');
+    questions.forEach(function (item, idx) {
+      var div = document.createElement('div');
+      div.className = 'quiz-q';
+      var optsHtml = item.opts.map(function (opt, oi) {
+        return '<label class="quiz-opt"><input type="radio" name="qq' + idx + '" value="' + oi + '"> ' + opt + '</label>';
+      }).join('');
+      div.innerHTML = '<p><strong>' + item.q + '</strong></p>' + optsHtml + '<div id="qfb' + idx + '" style="font-weight:bold; margin-top:0.4rem;"></div>';
+      qContainer.appendChild(div);
+    });
+
+    document.getElementById('btnGradeQuiz').addEventListener('click', function () {
+      var score = 0;
+      questions.forEach(function (item, idx) {
+        var sel = document.querySelector('input[name="qq' + idx + '"]:checked');
+        var fb = document.getElementById('qfb' + idx);
+        if (!sel) {
+          fb.textContent = '⚠ يرجى اختيار إجابة.';
+          fb.style.color = '#f7d774';
+        } else if (Number(sel.value) === item.ans) {
+          score++;
+          fb.textContent = '✅ أحسنت! ' + item.exp;
+          fb.style.color = '#10b981';
+        } else {
+          fb.textContent = '❌ إجابة غير صحيحة. ' + item.exp;
+          fb.style.color = '#ef4444';
+        }
+      });
+      document.getElementById('quizScore').textContent = 'النتيجة النهائية: ' + score + ' من ' + questions.length;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
+</script>
+</body>
+</html>
